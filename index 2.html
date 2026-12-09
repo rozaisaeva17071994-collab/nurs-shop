@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11152b">
+<title>NURS SHOP | Free Fire</title>
+<style>
+:root{--bg:#0c1022;--surface:#171d36;--surface2:#202846;--line:#303b61;--text:#f5f7ff;--muted:#aab3d0;--accent:#7567ff;--accent2:#4bd7ff;--green:#37d995;--danger:#ff667e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#151b39 0,#0c1022 42%,#090d1c 100%);color:var(--text);font:15px Inter,system-ui,-apple-system,Arial,sans-serif;min-height:100vh}
+a{color:#9ceaff}.top{border-bottom:1px solid #ffffff12;background:#10162bea;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.7px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-weight:1000;font-size:19px;box-shadow:0 5px 22px #7567ff55}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px;font-weight:700}
+.navright{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:#dce4ff;font-size:12px}
+main{max-width:1120px;margin:auto;padding:28px 20px 55px}
+.hero{padding:27px 28px;border:1px solid #6574ff55;border-radius:22px;background:radial-gradient(circle at 85% 15%,#4bd7ff33,transparent 30%),linear-gradient(115deg,#29245d,#182748 62%,#17354a);display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.12;margin:0 0 9px;letter-spacing:-1px}.hero p{margin:0;color:#d1d9f4;max-width:560px;line-height:1.55}.heroTag{flex-shrink:0;padding:13px 17px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff25;font-weight:800;color:#dff9ff}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.sectionhead h2{margin:0;font-size:21px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.product{position:relative;text-align:left;padding:17px;border-radius:17px;border:1px solid var(--line);background:linear-gradient(160deg,#1b2341,#141a31);color:var(--text);cursor:pointer;transition:.18s;min-height:150px}
+.product:hover,.product.selected{border-color:#8a80ff;transform:translateY(-2px);box-shadow:0 10px 28px #0003,0 0 0 1px #7567ff33}
+.product.selected:after{content:"✓";position:absolute;right:12px;top:12px;background:var(--accent);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.gem{font-size:27px;margin-bottom:13px;filter:drop-shadow(0 4px 10px #4bd7ff55)}.pname{font-weight:800;font-size:16px}.bonus{color:#7de9ff;font-size:12px;margin-top:4px}.price{font-size:19px;font-weight:900;margin-top:12px;color:#fff}.price small{font-size:11px;color:var(--muted);font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:15px;margin-top:19px}
+.panel{border:1px solid var(--line);background:linear-gradient(160deg,#171f3a,#12182d);border-radius:18px;padding:20px}
+.panel h3{margin:0 0 15px;font-size:17px}.field{margin:12px 0}.field label{display:block;color:#c5cde5;font-size:12px;font-weight:700;margin-bottom:7px}
+input,select{width:100%;padding:13px 14px;border:1px solid #3a466d;background:#0d1429;color:white;border-radius:11px;font:inherit;outline:none}
+input:focus,select:focus{border-color:#8a80ff;box-shadow:0 0 0 3px #7567ff22}
+button{font:inherit}.primary{width:100%;border:0;border-radius:11px;padding:14px 16px;background:linear-gradient(100deg,#7768ff,#4d9cff);color:white;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #625cff33}.primary:hover{filter:brightness(1.08)}.secondary{border:1px solid #3a466d;background:#202a49;color:#e9edff;padding:10px 13px;border-radius:10px;cursor:pointer}.danger{border:0;background:#642b42;color:white;padding:10px 12px;border-radius:9px;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.55}.summary{background:#0e152a;border:1px solid #303b61;border-radius:13px;padding:14px;margin:13px 0}.sumrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;color:#cbd3eb;font-size:13px}.sumrow.total{border-top:1px solid #303b61;margin-top:5px;padding-top:12px;color:white;font-weight:900;font-size:17px}
+.message{white-space:pre-wrap;color:#8ff0c1;font-size:13px;margin-top:10px;line-height:1.5}
+.adminToggle{margin-top:22px;text-align:center}.admin{display:none;margin-top:14px}.admin.open{display:block}.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.order{padding:14px 0;border-top:1px solid #303b61;line-height:1.7}.order:first-child{border-top:0}.status{font-size:11px;padding:4px 8px;border-radius:30px;background:#273a4a;color:#9deaff}.orderActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.orderActions button{width:auto}
+.footer{text-align:center;color:#7580a2;font-size:12px;margin-top:30px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.heroTag{display:none}}
+@media(max-width:420px){main{padding:18px 13px 40px}.nav{padding:10px 13px}.pill{display:none}.panel{padding:16px}.product{padding:14px;min-height:140px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="nav">
+ <div class="brand"><div class="logo">N</div><div>NURS SHOP<small>FREE FIRE TOP UP</small></div></div>
+ <div class="navright"><span class="pill">⚡ Ыкчам заказ</span><span class="pill">Кыргызстан</span></div>
+</div></div>
+<main>
+ <section class="hero">
+  <div><h1>Free Fire алмаздары<br>оңой жана тез</h1><p>Пакетти тандаңыз, оюнчу IDни киргизиңиз жана төлөмдүн чегин жөнөтүңүз. Заказ админ тарабынан текшерилет.</p></div>
+  <div class="heroTag">💎 NURS SHEYX</div>
+ </section>
+
+ <div class="sectionhead"><div><h2>Алмаз пакеттер</h2><p>Өзүңүзгө ылайыктуу пакетти тандаңыз</p></div></div>
+ <section class="grid" id="diamondGrid">
+  <button class="product selected" data-id="d100" onclick="choose(this)"><div class="gem">💎</div><div class="pname">100 + 10</div><div class="bonus">+10 бонус алмаз</div><div class="price">77 <small>сом</small></div></button>
+  <button class="product" data-id="d310" onclick="choose(this)"><div class="gem">💎</div><div class="pname">310 + 31</div><div class="bonus">+31 бонус алмаз</div><div class="price">231 <small>сом</small></div></button>
+  <button class="product" data-id="d520" onclick="choose(this)"><div class="gem">💎</div><div class="pname">520 + 52</div><div class="bonus">+52 бонус алмаз</div><div class="price">375 <small>сом</small></div></button>
+  <button class="product" data-id="d1060" onclick="choose(this)"><div class="gem">💎</div><div class="pname">1060 + 106</div><div class="bonus">+106 бонус алмаз</div><div class="price">749 <small>сом</small></div></button>
+ </section>
+ <div class="sectionhead"><div><h2>Ваучерлер</h2><p>Мүчөлүк топтомдор</p></div></div>
+ <section class="grid" id="voucherGrid">
+  <button class="product" data-id="lite" onclick="choose(this)"><div class="gem">🎟️</div><div class="pname">Lite</div><div class="bonus">Lite мүчөлүк</div><div class="price">37 <small>сом</small></div></button>
+  <button class="product" data-id="weekly" onclick="choose(this)"><div class="gem">🎟️</div><div class="pname">Weekly</div><div class="bonus">Weekly мүчөлүк</div><div class="price">151 <small>сом</small></div></button>
+  <button class="product" data-id="monthly" onclick="choose(this)"><div class="gem">🎟️</div><div class="pname">Monthly</div><div class="bonus">Monthly мүчөлүк</div><div class="price">539 <small>сом</small></div></button>
+ </section>
+
+ <section class="layout">
+  <div class="panel">
+   <h3>🧾 Заказ маалыматы</h3>
+   <div class="field"><label for="playerId">FREE FIRE PLAYER ID</label><input id="playerId" inputmode="numeric" placeholder="Мисалы: 1234567890"></div>
+   <p class="note">IDнин форматы гана текшерилет. Оюнчунун чыныгы атын көрсөтүү үчүн MVP Shop'тун расмий ID текшерүү API'си туташтырылышы керек.</p>
+   <div class="field"><label for="receipt">ТӨЛӨМ ЧЕГИ (СҮРӨТ / PDF)</label><input id="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div>
+   <button class="primary" id="sendBtn" onclick="sendOrder()">Заказды жөнөтүү →</button>
+   <div id="customerMsg" class="message" role="status"></div>
+  </div>
+  <aside class="panel">
+   <h3>Заказдын жыйынтыгы</h3>
+   <div class="summary">
+    <div class="sumrow"><span>Тандалган пакет</span><b id="sumName">100 + 10 алмаз</b></div>
+    <div class="sumrow"><span>Төлөм</span><b id="sumPrice">77 сом</b></div>
+    <div class="sumrow total"><span>Жалпы</span><span id="sumTotal">77 сом</span></div>
+   </div>
+   <p class="note">Төлөм реквизиттери дүкөн ээси тарабынан кошулгандан кийин гана которуңуз. Админ чек менен төлөмдү текшерип, андан соң заказды иштетет.</p>
+   <div style="margin-top:12px;padding:12px;border-radius:12px;background:#101a32;border:1px solid #303b61"><b style="font-size:13px">🔒 Коопсуздук</b><p class="note" style="margin-bottom:0">Пароль жана API ачкычы браузерде сакталбашы керек. Сервердик авторизация колдонулат.</p></div>
+  </aside>
+ </section>
+
+ <div class="adminToggle"><button class="secondary" onclick="document.getElementById('adminPanel').classList.toggle('open')">⚙ Админ панель</button></div>
+ <section class="panel admin" id="adminPanel">
+  <div class="adminHead"><h3>Админ башкаруу</h3><button class="secondary" onclick="loadOrders()">Жаңыртуу</button></div>
+  <div id="loginBox">
+   <div class="field"><label for="adminPassword">АДМИН ПАРОЛУ</label><input id="adminPassword" type="password" placeholder="Паролду киргизиңиз" autocomplete="current-password"></div>
+   <button class="primary" onclick="adminLogin()">Кирүү</button><div id="loginMsg" class="message"></div>
+  </div>
+  <div id="adminBox" style="display:none"><button class="secondary" onclick="adminLogout()">Чыгуу</button><div id="ordersList" class="message">Заказдар жүктөлүүдө...</div></div>
+ </section>
+ <div class="footer">© NURS SHOP • Free Fire Top Up</div>
+</main>
+<script>
+const catalog={
+ d100:{name:'100 + 10 алмаз',price:77},d310:{name:'310 + 31 алмаз',price:231},
+ d520:{name:'520 + 52 алмаз',price:375},d1060:{name:'1060 + 106 алмаз',price:749},
+ lite:{name:'Lite',price:37},weekly:{name:'Weekly',price:151},monthly:{name:'Monthly',price:539}
+};
+let selected='d100';const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function choose(el){selected=el.dataset.id;document.querySelectorAll('.product').forEach(x=>x.classList.toggle('selected',x===el));updateSummary()}
+function updateSummary(){const p=catalog[selected];$('sumName').textContent=p.name;$('sumPrice').textContent=p.price+' сом';$('sumTotal').textContent=p.price+' сом'}
+async function sendOrder(){
+ const playerId=$('playerId').value.trim(),file=$('receipt').files[0];
+ if(!/^\d{5,15}$/.test(playerId)){$('customerMsg').textContent='Player ID 5–15 цифра болушу керек.';return}
+ if(!file){$('customerMsg').textContent='Төлөмдүн чегин жүктөңүз.';return}
+ if(file.size>5*1024*1024){$('customerMsg').textContent='Файл 5 MB ашпашы керек.';return}
+ const fd=new FormData();fd.append('playerId',playerId);fd.append('productId',selected);fd.append('receipt',file);
+ $('sendBtn').disabled=true;$('customerMsg').textContent='Заказ жөнөтүлүүдө...';
+ try{const r=await fetch('/api/orders',{method:'POST',body:fd});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Сервер катасы');$('customerMsg').textContent=(d.message||'Заказ кабыл алынды')+'\nЗаказ № '+(d.orderId||'—');$('playerId').value='';$('receipt').value=''}
+ catch(e){$('customerMsg').textContent=e.message+'\nСервер туташып, иштеп турушу керек.'}
+ finally{$('sendBtn').disabled=false}
+}
+async function adminLogin(){
+ $('loginMsg').textContent='Текшерилип жатат...';
+ try{const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('adminPassword').value})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Кирүү ишке ашкан жок');$('loginBox').style.display='none';$('adminBox').style.display='block';$('adminPassword').value='';loadOrders()}
+ catch(e){$('loginMsg').textContent=e.message}
+}
+async function loadOrders(){
+ $('ordersList').textContent='Жүктөлүүдө...';
+ try{const r=await fetch('/api/admin/orders');const data=await r.json().catch(()=>[]);if(!r.ok)throw Error(data.error||'Админ сессиясы жок');if(!data.length){$('ordersList').textContent='Азырынча заказ жок.';return}
+ $('ordersList').innerHTML=data.map(o=>`<div class="order"><b>${esc(o.product_name)}</b> — ${esc(o.price_som)} сом<br>Player ID: ${esc(o.player_id)}<br><span class="status">${esc(o.status)}</span><br><a href="/api/admin/receipt/${encodeURIComponent(o.id)}" target="_blank" rel="noopener">Чекти көрүү</a><div class="orderActions"><button class="secondary" onclick="approveOrder('${encodeURIComponent(o.id)}')">Ырастоо</button><button class="danger" onclick="rejectOrder('${encodeURIComponent(o.id)}')">Четке кагуу</button></div></div>`).join('')}
+ catch(e){$('ordersList').textContent=e.message}
+}
+async function approveOrder(id){if(!confirm('Чекти өзүң текшердиңби?'))return;const r=await fetch('/api/admin/orders/'+id+'/approve',{method:'POST'});const d=await r.json().catch(()=>({}));alert(d.error||'Сурам аткарылды');loadOrders()}
+async function rejectOrder(id){if(!confirm('Заказды четке кагасызбы?'))return;await fetch('/api/admin/orders/'+id+'/reject',{method:'POST'});loadOrders()}
+async function adminLogout(){await fetch('/api/admin/logout',{method:'POST'}).catch(()=>{});$('adminBox').style.display='none';$('loginBox').style.display='block'}
+updateSummary();
+</script>
+</body></html>
