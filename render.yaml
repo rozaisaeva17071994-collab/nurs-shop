@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: nurs-danat-kg
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: PACKAGES_JSON
+        sync: false
+      - key: FINIK_ENV
+        value: beta
+      - key: FINIK_API_KEY
+        sync: false
+      - key: FINIK_PRIVATE_PEM
+        sync: false
+      - key: FINIK_PUBLIC_KEY
+        sync: false
+      - key: FINIK_ACCOUNT_ID
+        sync: false
+      - key: FINIK_QR_NAME
+        sync: false
+      - key: PUBLIC_SERVER_URL
+        sync: false
+      - key: SHOP_SUCCESS_URL
+        sync: false
